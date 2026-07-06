@@ -1,0 +1,37 @@
+---
+import orgs from "../../data/orgs.ts";
+
+const orgsCount = orgs.length;
+---
+
+<section
+  id="organizations"
+  class="px-6 sm:px-10 max-w-3xl mx-auto py-20 border-t border-gray-100 dark:border-white/10"
+>
+  <div class="flex items-baseline justify-between mb-12 gap-4">
+    <h2 class="font-serif text-3xl text-gray-900 dark:text-gray-100">
+      Organizations
+    </h2>
+    <span class="font-mono text-xs text-gray-500 dark:text-gray-400 text-right">
+      {orgsCount} organizations
+    </span>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    {orgs.map(({id, name, logo, description, url}) => (
+    <a href={url} 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="group flex items-start gap-4 rounded-xl border border-gray-200 dark:border-white/10 p-5 hover:border-[#28a745]"
+    >
+      <img src={logo} alt="NitroBrain" class="w-20 h-20 rounded-lg shrink-0" />
+      <div class="min-w-0">
+        <h3 class="font-mono font-semibold text-gray-900 dark:text-gray-100 group-hover:text-[#28a745] transition-all duration-100">
+          {name}
+        </h3>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{description}</p>
+      </div>
+    </a>
+    ))}
+  </div>
+</section>
