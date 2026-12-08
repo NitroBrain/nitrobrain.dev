@@ -25,7 +25,18 @@ export default function Header() {
         onItemClick={(item) => setActive(item.id)}
         endSlot={<div className="flex items-center gap-1">
           <ThemeToggle size="md" />
-          <Button size="md">Github</Button>
+          <Button
+            size="md"
+            onClick={() =>
+              window.open(
+                "https://github.com/NitroBrain",
+                "_blank",
+                "noopener,noreferrer"
+              )
+            }
+          >
+            Github
+          </Button>
         </div>}
       />
     </div>
