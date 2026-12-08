@@ -86,7 +86,18 @@ export default function FooterComponent() {
         sections={sections}
         socials={socials}
         status={{ label: "Open source", variant: "success" }}
-        copyright="© 2026 NitroBrain. All rights reserved. Built with NitroUI."
+        copyright={
+          (<>© 2026 NitroBrain. All rights reserved. Built with{" "}
+            <a
+              href="https://github.com/NitroUI/NitroUI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-fg-muted underline decoration-line-strong underline-offset-2 transition-colors hover:text-fg"
+            >
+              NitroUI
+            </a>
+            .</>) as unknown as string
+        }
       />
     </div>
   );
