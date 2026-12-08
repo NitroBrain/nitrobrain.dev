@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Navbar, Button, ThemeToggle } from "@nitrobrain/ui";
-import {BrainCircuit} from "lucide-react";
+import { Brain } from "lucide-react";
 
 export default function Header() {
   const [active, setActive] = useState("dash");
@@ -17,7 +17,7 @@ export default function Header() {
         surface="glass"
         logo={
           <span className="font-bold flex items-center gap-1.5">
-            <BrainCircuit className="h-4 w-4" /> NitroBrain
+            <Brain className="h-4 w-4" /> NitroBrain
           </span>
         }
         items={items}
