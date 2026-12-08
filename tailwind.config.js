@@ -1,8 +1,9 @@
 /** @type {import('tailwindcss').Config} */
+import nitroui from "@nitrobrain/ui/tailwind";
+
 export default {
-  content: [
-    './src/**/*.{astro,html,js,jsx,ts,tsx,vue,svelte}',
-  ],
+  presets: [nitroui],
+  content: ["./src/**/*.{js,ts,jsx,tsx}", "./node_modules/@nitrobrain/ui/dist/**/*.{js,mjs,cjs}"],
   darkMode: 'class',
   theme: {
     extend: {},
