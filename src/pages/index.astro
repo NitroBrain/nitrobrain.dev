@@ -1,11 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.tsx';
+import FooterComponent from '../components/layout/Footer.tsx';
 import Home from '../components/sections/Home.astro';
 import Projects from '../components/sections/Projects.astro';
-import Philosophy from '../components/sections/Philosophy.astro';
 import Organazations from '../components/sections/Organizations.astro';
+import { Divider } from '@nitrobrain/ui';
 import '../styles/globals.css';
 ---
 
@@ -14,10 +14,11 @@ import '../styles/globals.css';
   description="NitroBrain - Open-source initiative developing tools, libraries, games, and developer utilities. Building creative software solutions for developers worldwide."
   keywords="open source, software development, tools, libraries, games, developer utilities, NitroBrain"
 >
-  <Header />
+  <Header client:load />
   <Home />
+  <div class="max-w-5xl mx-auto px-6 sm:px-10"><Divider /></div>
   <Organazations/>
+  <div class="max-w-5xl mx-auto px-6 sm:px-10"><Divider /></div>
   <Projects />
-  <Philosophy />
-  <Footer />
+  <FooterComponent client:load />
 </Layout>
